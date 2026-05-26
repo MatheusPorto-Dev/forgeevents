@@ -1,0 +1,646 @@
+/* ============================================================
+   ForgeEvents - Estilos principais
+   Criado por: Jorge Ferreira
+   Tema industrial/oficina com cores vibrantes
+   ============================================================ */
+
+/* variaveis de cor - se quiser mudar o tema, so altero aqui */
+:root {
+    --forge-orange:   #FF6B00;
+    --forge-yellow:   #FFD000;
+    --forge-dark:     #1A1A1A;
+    --forge-darker:   #111111;
+    --forge-gray:     #2D2D2D;
+    --forge-gray-mid: #444444;
+    --forge-light:    #F5F5F5;
+    --forge-red:      #E63946;
+    --forge-green:    #2DC653;
+    --forge-white:    #FFFFFF;
+}
+
+/* reset e base */
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: var(--forge-darker);
+    color: var(--forge-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* titulos com a fonte mais grossa */
+h1, h2, h3, .forge-title {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+}
+
+/* ---- NAVBAR ---- */
+.forge-navbar {
+    background: var(--forge-dark);
+    border-bottom: 3px solid var(--forge-orange);
+    padding: 0.8rem 0;
+}
+
+.forge-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    color: var(--forge-orange) !important;
+    letter-spacing: 2px;
+}
+
+.forge-brand i { color: var(--forge-yellow); }
+
+.forge-navbar .nav-link {
+    color: #ccc !important;
+    font-weight: 600;
+    transition: color 0.2s;
+    padding: 0.5rem 1rem;
+}
+
+.forge-navbar .nav-link:hover { color: var(--forge-orange) !important; }
+
+/* icone do carrinho com badge */
+.cart-icon { position: relative; }
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    background: var(--forge-red);
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 0.65rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+}
+
+/* dropdown do perfil */
+.forge-dropdown {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-orange);
+}
+.forge-dropdown .dropdown-item {
+    color: var(--forge-light);
+    font-weight: 600;
+}
+.forge-dropdown .dropdown-item:hover {
+    background: var(--forge-orange);
+    color: white;
+}
+
+/* ---- MAIN ---- */
+.forge-main { flex: 1; padding-bottom: 2rem; }
+
+/* ---- BOTOES ---- */
+.forge-btn {
+    background: var(--forge-orange);
+    color: white;
+    border: none;
+    font-weight: 700;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.1s;
+    font-family: 'Nunito', sans-serif;
+}
+.forge-btn:hover {
+    background: #e05e00;
+    color: white;
+    transform: translateY(-1px);
+}
+
+.forge-btn-outline {
+    border: 2px solid var(--forge-orange);
+    color: var(--forge-orange);
+    background: transparent;
+    font-weight: 700;
+    padding: 0.5rem 1.4rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+.forge-btn-outline:hover {
+    background: var(--forge-orange);
+    color: white;
+}
+
+.forge-btn-yellow {
+    background: var(--forge-yellow);
+    color: var(--forge-dark);
+    border: none;
+    font-weight: 800;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    transition: background 0.2s, transform 0.1s;
+}
+.forge-btn-yellow:hover {
+    background: #e6bb00;
+    color: var(--forge-dark);
+    transform: translateY(-1px);
+}
+
+/* ---- HERO DA PAGINA INICIAL ---- */
+.forge-hero {
+    background: linear-gradient(135deg, #1A1A1A 0%, #2D1500 50%, #1A1A1A 100%);
+    border-bottom: 4px solid var(--forge-orange);
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.forge-hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.4;
+}
+
+.forge-hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4.5rem;
+    color: var(--forge-white);
+    line-height: 1;
+    letter-spacing: 3px;
+}
+
+.forge-hero-title span { color: var(--forge-orange); }
+
+.forge-hero-subtitle {
+    font-size: 1.2rem;
+    color: #bbb;
+    font-weight: 600;
+}
+
+/* ---- CARDS DE EVENTOS ---- */
+.forge-card {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    height: 100%;
+}
+
+.forge-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--forge-orange);
+    box-shadow: 0 8px 25px rgba(255, 107, 0, 0.25);
+}
+
+.forge-card-img {
+    height: 180px;
+    background: linear-gradient(135deg, #2D1500, #1A1A1A);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 2px solid var(--forge-gray-mid);
+    position: relative;
+    overflow: hidden;
+}
+
+.forge-card-img i {
+    font-size: 4rem;
+    color: var(--forge-orange);
+    opacity: 0.8;
+}
+
+.forge-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.forge-card-category {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--forge-orange);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+}
+
+.forge-card-body { padding: 1.2rem; }
+
+.forge-card-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    color: var(--forge-white);
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+.forge-card-meta {
+    font-size: 0.85rem;
+    color: #cccccc;
+    margin-bottom: 0.3rem;
+}
+.forge-card-meta i { color: var(--forge-orange); width: 16px; }
+
+.forge-card-price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--forge-yellow);
+    margin: 0.8rem 0;
+}
+
+.forge-card-spots {
+    font-size: 0.8rem;
+    color: #bbbbbb;
+}
+
+/* barra de disponibilidade */
+.forge-progress {
+    height: 6px;
+    background: var(--forge-gray-mid);
+    border-radius: 3px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+.forge-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--forge-orange), var(--forge-yellow));
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+/* ---- SECAO DE TITULOS ---- */
+.forge-section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--forge-white);
+    letter-spacing: 2px;
+    position: relative;
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.forge-section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--forge-orange);
+    border-radius: 2px;
+}
+
+.forge-section-title.text-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* ---- BADGES DE CATEGORIA ---- */
+.forge-badge {
+    background: rgba(255,107,0,0.15);
+    color: var(--forge-orange);
+    border: 1px solid var(--forge-orange);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* ---- FORMULARIOS ---- */
+.forge-form-control {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    color: var(--forge-light);
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-family: 'Nunito', sans-serif;
+    transition: border-color 0.2s;
+}
+.forge-form-control:focus {
+    background: var(--forge-gray);
+    border-color: var(--forge-orange);
+    color: var(--forge-light);
+    box-shadow: 0 0 0 3px rgba(255,107,0,0.15);
+    outline: none;
+}
+.forge-form-control::placeholder { color: #666; }
+
+/* texto descritivo dentro dos cards */
+.forge-card-body p.text-muted {
+    color: #cccccc !important;
+}
+
+/* texto muted global - torno mais visivel */
+.text-muted {
+    color: #bbbbbb !important;
+}
+
+/* label dos formularios */
+label { color: #dddddd; font-weight: 600; font-size: 0.9rem; }
+
+/* ---- PAGINA DE LOGIN/REGISTO ---- */
+.forge-auth-wrapper {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse at center, #2D1500 0%, var(--forge-darker) 70%);
+    padding: 2rem;
+}
+
+.forge-auth-card {
+    background: var(--forge-dark);
+    border: 1px solid var(--forge-gray-mid);
+    border-top: 4px solid var(--forge-orange);
+    border-radius: 12px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 480px;
+}
+
+.forge-auth-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--forge-orange);
+    letter-spacing: 2px;
+    margin-bottom: 0.3rem;
+}
+
+/* ---- TABELAS DO ADMIN ---- */
+.forge-table {
+    background: var(--forge-gray);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--forge-gray-mid);
+}
+
+.forge-table thead th {
+    background: var(--forge-dark);
+    color: var(--forge-orange);
+    border: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 1rem;
+}
+
+.forge-table tbody td {
+    background: var(--forge-gray);
+    color: var(--forge-light);
+    border-color: var(--forge-gray-mid);
+    vertical-align: middle;
+    padding: 0.9rem 1rem;
+}
+
+.forge-table tbody tr:hover td { background: rgba(255,107,0,0.05); }
+
+/* ---- STATS DO DASHBOARD ---- */
+.forge-stat-card {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    border-top: 4px solid var(--forge-orange);
+    transition: transform 0.2s;
+}
+
+.forge-stat-card:hover { transform: translateY(-3px); }
+
+.forge-stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--forge-orange);
+    line-height: 1;
+}
+
+.forge-stat-label {
+    color: #999;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 0.3rem;
+}
+
+/* cores alternativas para os stat cards */
+.forge-stat-card.yellow { border-top-color: var(--forge-yellow); }
+.forge-stat-card.yellow .forge-stat-number { color: var(--forge-yellow); }
+
+.forge-stat-card.green { border-top-color: var(--forge-green); }
+.forge-stat-card.green .forge-stat-number { color: var(--forge-green); }
+
+.forge-stat-card.red { border-top-color: var(--forge-red); }
+.forge-stat-card.red .forge-stat-number { color: var(--forge-red); }
+
+/* ---- SIDEBAR DO ADMIN ---- */
+.forge-sidebar {
+    background: var(--forge-dark);
+    border-right: 2px solid var(--forge-orange);
+    min-height: calc(100vh - 80px);
+    padding: 1.5rem 0;
+}
+
+.forge-sidebar-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    color: var(--forge-orange);
+    letter-spacing: 2px;
+    padding: 0 1.5rem;
+    margin: 1rem 0 0.5rem;
+    text-transform: uppercase;
+}
+
+.forge-sidebar .nav-link {
+    color: #cccccc;
+    padding: 0.7rem 1.5rem;
+    font-weight: 600;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 0.95rem;
+}
+
+.forge-sidebar .nav-link:hover,
+.forge-sidebar .nav-link.active {
+    color: var(--forge-orange);
+    background: rgba(255,107,0,0.08);
+    border-left-color: var(--forge-orange);
+}
+
+.forge-sidebar .nav-link i { width: 20px; }
+
+/* ---- CARRINHO ---- */
+.cart-item {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: border-color 0.2s;
+}
+
+.cart-item:hover { border-color: var(--forge-orange); }
+
+.cart-item-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #2D1500, #1A1A1A);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--forge-gray-mid);
+}
+
+.cart-item-icon i { font-size: 1.5rem; color: var(--forge-orange); }
+
+.cart-total-box {
+    background: var(--forge-dark);
+    border: 1px solid var(--forge-orange);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+/* ---- DETALHES DO EVENTO ---- */
+.forge-event-header {
+    background: linear-gradient(135deg, #2D1500, var(--forge-dark));
+    border-bottom: 3px solid var(--forge-orange);
+    padding: 3rem 0;
+}
+
+.forge-info-box {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.forge-info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--forge-gray-mid);
+    font-size: 0.95rem;
+}
+
+.forge-info-item:last-child { border-bottom: none; }
+
+.forge-info-item i {
+    width: 35px;
+    height: 35px;
+    background: rgba(255,107,0,0.12);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--forge-orange);
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+/* ---- RODAPE ---- */
+.forge-footer {
+    background: var(--forge-dark);
+    border-top: 3px solid var(--forge-orange);
+    padding: 2.5rem 0 1.5rem;
+    margin-top: auto;
+}
+
+.forge-footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    color: var(--forge-orange);
+    letter-spacing: 2px;
+}
+
+.forge-footer-link {
+    color: #cccccc;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 0.4rem;
+    transition: color 0.2s;
+}
+.forge-footer-link:hover { color: var(--forge-orange); }
+.forge-footer-link i { font-size: 0.7rem; margin-right: 5px; }
+
+/* ---- STATUS BADGES ---- */
+.status-confirmado { color: var(--forge-green); font-weight: 700; }
+.status-pendente   { color: var(--forge-yellow); font-weight: 700; }
+.status-cancelado  { color: var(--forge-red); font-weight: 700; }
+
+/* ---- PESQUISA ---- */
+.forge-search-bar {
+    background: var(--forge-gray);
+    border: 2px solid var(--forge-gray-mid);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    transition: border-color 0.2s;
+}
+
+.forge-search-bar:focus-within { border-color: var(--forge-orange); }
+
+/* ---- ALERTS ---- */
+.alert { border-radius: 8px; font-weight: 600; }
+.alert-success { background: rgba(45,198,83,0.1); border-color: var(--forge-green); color: var(--forge-green); }
+.alert-danger  { background: rgba(230,57,70,0.1);  border-color: var(--forge-red);   color: var(--forge-red); }
+.alert-warning { background: rgba(255,208,0,0.1);  border-color: var(--forge-yellow); color: var(--forge-yellow); }
+.alert-info    { background: rgba(255,107,0,0.1);  border-color: var(--forge-orange); color: var(--forge-orange); }
+
+/* ---- RESPONSIVIDADE ---- */
+@media (max-width: 768px) {
+    .forge-hero-title { font-size: 2.8rem; }
+    .forge-sidebar { min-height: auto; border-right: none; border-bottom: 2px solid var(--forge-orange); }
+    .forge-stat-number { font-size: 2.2rem; }
+    .cart-item { flex-wrap: wrap; }
+}
+
+@media (max-width: 576px) {
+    .forge-hero-title { font-size: 2.2rem; }
+    .forge-auth-card { padding: 1.5rem; }
+}
+
+/* ---- PAGINA DE PERFIL ---- */
+.forge-profile-header {
+    background: var(--forge-gray);
+    border: 1px solid var(--forge-gray-mid);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    border-top: 4px solid var(--forge-orange);
+}
+
+.forge-avatar {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, var(--forge-orange), var(--forge-yellow));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: white;
+    margin: 0 auto 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+}
+
+/* sem eventos disponiveis */
+.forge-empty {
+    text-align: center;
+    padding: 3rem;
+    color: #555;
+}
+
+.forge-empty i { font-size: 4rem; color: #333; margin-bottom: 1rem; display: block; }
